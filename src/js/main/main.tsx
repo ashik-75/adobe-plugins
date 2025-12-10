@@ -1,22 +1,21 @@
-import { Button } from "../components/ui/button";
-import { Dialog, DialogContent, DialogTrigger } from "../components/ui/dialog";
-import { showActiveFileName } from "../lib/utils/common";
-import "./main.css";
+import { HashRouter, Route, Routes } from "react-router-dom";
+import { Layout } from "./components/layout";
+import Homepage from "./features/homepage";
+import Jobs from "./features/jobs/jobs";
+import Library from "./features/library/library";
+
 export const App = () => {
   return (
-    <div className="bg-gray-600 h-screen text-white">
-      <Button onClick={showActiveFileName}>Hey, Akash</Button>
-      <Dialog>
-        <DialogTrigger>Press</DialogTrigger>
-
-        <DialogContent>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur
-            expedita tempora dolor, a porro incidunt nulla reiciendis ea
-            accusantium consequuntur.
-          </p>
-        </DialogContent>
-      </Dialog>
-    </div>
+    <HashRouter>
+      {" "}
+      {/* Changed from BrowserRouter */}
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/jobs" element={<Jobs />} />
+          <Route path="/library" element={<Library />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   );
 };
