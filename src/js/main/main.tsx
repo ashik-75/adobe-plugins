@@ -7,8 +7,6 @@ import Library from "./features/library/library";
 export const App = () => {
   return (
     <HashRouter>
-      {" "}
-      {/* Changed from BrowserRouter */}
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Homepage />} />
