@@ -5,14 +5,14 @@ type ExtendScriptCallback = (result: string) => void;
 // Utility function for error handling and user feedback
 function executeExtendScript(
   script: string,
-  callback: ExtendScriptCallback
+  callback: ExtendScriptCallback,
 ): void {
   const csInterface = new CSInterface();
   csInterface.evalScript(script, callback);
 }
 
 export const runExtendscriptAndReturnResult = async (
-  script: string
+  script: string,
 ): Promise<string> => {
   return await new Promise((resolve) => {
     executeExtendScript(script, (result: string) => {

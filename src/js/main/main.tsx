@@ -1,5 +1,5 @@
-import Homepage from "./features/homepage";
+import BatchExport from "./features/BatchExport";
 
 export const App = () => {
-  return <Homepage />;
+  return <BatchExport />;
 };
